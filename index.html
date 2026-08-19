@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Ahmad Rizki Daffaa</title>
+<meta name="description" content="I'm a Computer Science student at Universitas Indonesia.">
+
+<link rel="canonical" href="https://demtcsre.github.io/">
+<meta property="type" content="profile">
+<meta property="url" content="https://demtcsre.github.io/">
+<meta property="title" content="Ahmad Rizki Daffaa">
+<meta property="description" content="I'm a Computer Science student at Universitas Indonesia.">
+
+<script>
+  var t = localStorage.getItem('theme');
+  if (t) document.documentElement.style.colorScheme = t;
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400..600&family=Public+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+  <button class="theme" type="button" aria-label="Switch between light and dark">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+    </svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9Z"/>
+    </svg>
+  </button>
+
+  <main>
+    <header>
+      <h1 class="name">Ahmad Rizki&nbsp;Daffaa</h1>
+
+      <ul class="links">
+        <li><a href="mailto:ahmadrizkidaffaa@gmail.com">ahmadrizkidaffaa@gmail.com</a></li>
+        <li>
+          <a href="https://github.com/demtcsre" rel="me">
+            <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/ahmad-rizki-daffaa-50631733b/" rel="me">
+            <svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        </li>
+      </ul>
+
+      <p class="intro">
+        I study Computer Science at Universitas Indonesia. I play attack &amp; defense CTF and
+        write challenges for COMPFEST &mdash; network and system security is the part I actually
+        care about.
+      </p>
+
+      <p class="intro">
+        Right now that mostly means rebuilding an exploit farm to hit N services at once, and
+        teaching Python to first-years as a teaching assistant.
+      </p>
+    </header>
+
+    <section>
+      <h2>CTF</h2>
+      <dl class="record">
+        <dt>Setter &middot; Frontend</dt>
+        <dd>COMPFEST 18 CTF <small>challenges and the platform frontend &mdash; categories TBD</small></dd>
+
+        <dt class="win">1st place</dt>
+        <dd class="win">POLRI CTF 2026 <small>E-Sport Kapolri Cup &times; SiberLab.id</small></dd>
+
+        <dt>Finalist</dt>
+        <dd>Wreck-IT 7.0 <small>Politeknik Siber dan Sandi Negara</small></dd>
+
+        <dt>Finalist</dt>
+        <dd>FindIT! 2026 <small>KMTETI UGM</small></dd>
+
+        <dt>Member</dt>
+        <dd>NetSOS SIG <small>RISTEK Fasilkom UI</small></dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <article class="project">
+        <h3><a href="https://github.com/demtcsre/S4DFarm" rel="noopener">S4DFarm fork</a></h3>
+        <p>
+          A multi-target attack &amp; defense exploit farm. Upstream
+          (<code>C4T-BuT-S4D/S4DFarm</code>) runs an exploit against one service; I reworked
+          it to run exploits across N enemy services at once.
+        </p>
+      </article>
+
+      <!-- Next project: copy the <article class="project"> block above. Nothing else changes. -->
+    </section>
+
+    <section>
+      <h2>Teaching</h2>
+      <p class="teaching">
+        Undergraduate Teaching Assistant &mdash; Programming Foundation 1 (DDP1), Fasilkom UI.
+        <span>Python.</span>
+      </p>
+    </section>
+
+    <p class="earlier">
+      Before university: OSN-P Mathematics (6th, South Sumatra) &middot; ALSA English
+      Competition (1st 2023, 3rd 2022) &middot; KIHAJAR STEM Top 10 (National)
+    </p>
+
+    <section class="listening">
+      <p>Currently listening to:</p>
+      <iframe
+        data-testid="embed-iframe"
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/playlist/4uoqgCzMLziAjW7x1DDEcb?utm_source=generator&si=6f149e3cebab4323"
+        width="100%"
+        height="152"
+        frameBorder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </section>
+
+    <footer>
+      <p class="colophon">Ahmad Rizki Daffaa / demtcsre &copy; 2026</p>
+    </footer>
+  </main>
+</body>
+</html>
