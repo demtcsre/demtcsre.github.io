@@ -401,6 +401,15 @@ h1 {
     aspect-ratio: 4 / 3;
 }
 
+.win .award {
+    width: 9rem;
+    margin-top: 1.5rem;
+}
+
+.win .award img {
+    aspect-ratio: auto;
+}
+
 .win h3 {
     font-size: clamp(1.8rem, 3.5vw, 2.5rem);
     font-weight: 700;
