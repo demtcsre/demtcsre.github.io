@@ -25,6 +25,10 @@
     --lamp:      light-dark(#ffe3a0, #ffc552);
     --glow: #ffc552;
     --fur: #0c111d;
+    --ground:    light-dark(#ffffff, #d5e2f5);
+    --rack:      light-dark(#a9c1db, #0d1429);
+    --unit:      light-dark(#eaf2fb, #24315a);
+    --panel:     light-dark(#dce9f6, #1c2947);
     --radius: 0.75rem;
     --display: "Gabarito", "Trebuchet MS", sans-serif;
     --body: "Figtree", "Segoe UI", sans-serif;
@@ -41,7 +45,12 @@ body {
     font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--ink);
-    background: var(--paper);
+    /* Settled snow specks behind the sections */
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='640' fill='%237f9cc8' fill-opacity='.3'%3E%3Ccircle cx='339' cy='162' r='3.0'/%3E%3Ccircle cx='674' cy='57' r='1.4'/%3E%3Ccircle cx='556' cy='104' r='2.2'/%3E%3Ccircle cx='604' cy='67' r='1.8'/%3E%3Ccircle cx='46' cy='96' r='3.0'/%3E%3Ccircle cx='436' cy='79' r='1.8'/%3E%3Ccircle cx='100' cy='572' r='3.0'/%3E%3Ccircle cx='68' cy='587' r='1.4'/%3E%3Ccircle cx='236' cy='604' r='1.4'/%3E%3Ccircle cx='598' cy='607' r='3.0'/%3E%3Ccircle cx='58' cy='234' r='1.4'/%3E%3Ccircle cx='578' cy='144' r='2.2'/%3E%3Ccircle cx='437' cy='155' r='1.4'/%3E%3Ccircle cx='592' cy='323' r='1.8'/%3E%3Ccircle cx='113' cy='603' r='1.8'/%3E%3Ccircle cx='389' cy='107' r='1.4'/%3E%3Ccircle cx='585' cy='69' r='1.8'/%3E%3Ccircle cx='516' cy='552' r='3.0'/%3E%3Ccircle cx='329' cy='484' r='3.0'/%3E%3Ccircle cx='378' cy='314' r='1.8'/%3E%3Ccircle cx='192' cy='257' r='1.4'/%3E%3Ccircle cx='596' cy='315' r='3.0'/%3E%3Ccircle cx='359' cy='467' r='2.2'/%3E%3Ccircle cx='631' cy='82' r='1.4'/%3E%3Ccircle cx='532' cy='436' r='1.8'/%3E%3Ccircle cx='358' cy='163' r='3.0'/%3E%3C/svg%3E");
+}
+
+p, li {
+    text-wrap: pretty;
 }
 
 h1, h2, h3 {
@@ -185,12 +194,6 @@ img {
     padding-block: 2rem 9rem;
 }
 
-.avatar {
-    width: 6.5rem;
-    border-radius: 1.75rem;
-    margin-bottom: 1.5rem;
-}
-
 h1 {
     font-size: clamp(2.7rem, 6vw, 4.5rem);
     font-weight: 700;
@@ -219,6 +222,7 @@ h1 {
     color: var(--ink);
     font-weight: 600;
     text-decoration: none;
+    transition: background-color 150ms ease-out, transform 150ms ease-out;
 }
 
 .links .primary {
@@ -227,7 +231,11 @@ h1 {
 }
 
 .links a:hover {
-    text-decoration: underline;
+    background: color-mix(in srgb, var(--surface) 80%, var(--glow));
+}
+
+.links .primary:hover {
+    background: #ffd584;
 }
 
 /* Rooftop scene */
@@ -347,6 +355,14 @@ h1 {
 
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
+    .zzz text { animation: zzz 3s ease-in-out infinite; }
+    .zzz text + text { animation-delay: 0.6s; }
+    .lights i { animation: led 1.7s steps(1) infinite; }
+    .lights i + i { animation-duration: 2.3s; }
+    .projects > li:nth-child(2) i { animation-delay: -0.6s; }
+    .projects > li:nth-child(3) i { animation-delay: -1.1s; animation-duration: 2.9s; }
+    .projects > li:nth-child(4) i + i { animation: none; }
+    .links a:active { transform: scale(0.97); }
     .tail { animation: sway 3.6s ease-in-out infinite alternate; }
     .eyes { animation: blink 5.5s infinite; }
     .leds circle { animation: led 1.7s steps(1) infinite; }
@@ -358,6 +374,7 @@ h1 {
 
 @keyframes sway   { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
 @keyframes blink  { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.06); } }
+@keyframes zzz    { 0%, 100% { opacity: 0; transform: translateY(6px); } 50% { opacity: 1; transform: none; } }
 @keyframes led    { 50% { opacity: 0.2; } }
 @keyframes twitch { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 
@@ -379,35 +396,74 @@ h1 {
 
 .cert {
     display: block;
+    position: relative;
     border-radius: var(--radius);
-    overflow: hidden;
     cursor: zoom-in;
+}
+
+/* Snow resting on top edges, like the roof in the hero */
+.cert::before,
+.panel::before,
+.rack-panel::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -0.7rem;
+    left: -0.4rem;
+    right: -0.4rem;
+    height: 2rem;
+    border-radius: 1rem 1rem 0 0;
+    /* Trims the hairline some zoom levels draw at the mask edge */
+    clip-path: inset(0 0 1.5px);
+    background: var(--snow);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V20C190 34 172 34 162 23 150 12 142 27 128 28 112 29 108 17 94 19 78 21 80 36 62 35 46 34 44 20 30 20 14 20 10 31 0 20Z'/%3E%3C/svg%3E") 0 0 / 11rem 100% round no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V20C190 34 172 34 162 23 150 12 142 27 128 28 112 29 108 17 94 19 78 21 80 36 62 35 46 34 44 20 30 20 14 20 10 31 0 20Z'/%3E%3C/svg%3E") 0 0 / 11rem 100% round no-repeat;
+    pointer-events: none;
+}
+
+/* Shift and stretch each pile so no two look stamped */
+.award::before { mask-position: -4rem 0; height: 1.7rem; }
+.finals article:first-child .cert::before { mask-position: -7rem 0; height: 1.5rem; }
+.finals article:last-child .cert::before { mask-position: -2.5rem 0; height: 2.2rem; }
+.education::before { mask-position: -6rem 0; height: 1.6rem; }
+.rack-panel::before { mask-position: -9rem 0; height: 2.3rem; }
+
+.peek {
+    position: absolute;
+    z-index: 2;
+    right: 9%;
+    bottom: calc(100% + 0.1rem);
+    width: 8.5rem;
 }
 
 .cert img {
     width: 100%;
+    border-radius: var(--radius);
     object-fit: cover;
 }
 
 .win {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    align-items: center;
-    gap: 2.5rem;
-    margin-bottom: 3rem;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.5rem 2.5rem;
+    margin-bottom: 4rem;
 }
 
-.win .cert img {
+/* Columns match the two aspect ratios, so photo and certificate share one height */
+.win-media {
+    position: relative;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3333fr) minmax(0, 0.7056fr);
+    gap: 1.5rem;
+}
+
+.win-media img {
     aspect-ratio: 4 / 3;
 }
 
-.win .award {
-    width: 9rem;
-    margin-top: 1.5rem;
-}
-
-.win .award img {
-    aspect-ratio: auto;
+.win-media .award img {
+    aspect-ratio: 1129 / 1600;
 }
 
 .win h3 {
@@ -473,16 +529,47 @@ h1 {
     margin: -1rem 0 1.5rem;
 }
 
+/* The server rack from the hero window */
 .projects {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2.75rem;
+    padding: 2.2rem 0.9rem 0.9rem;
+    border-radius: 1.3rem;
+    background: var(--rack);
     list-style: none;
 }
 
 .projects > li {
+    position: relative;
     display: grid;
-    grid-template-columns: 15rem 1fr;
+    grid-template-columns: 14rem 1fr;
     gap: 0.5rem 2rem;
-    padding-block: 1.75rem;
-    border-top: 1px solid var(--line);
+    padding: 1.5rem;
+    border-radius: 0.4rem;
+    background: var(--unit);
+}
+
+.lights {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+}
+
+.lights i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: light-dark(#e39a00, #ffc552);
+}
+
+.lights::after {
+    content: "";
+    width: 5rem;
+    margin-left: 0.5rem;
+    background: repeating-linear-gradient(90deg, light-dark(#8fa6c8, #7f8fbd) 0 0.3rem, transparent 0.3rem 0.65rem);
+    border-block: 0.15rem solid var(--unit);
 }
 
 .projects h3 {
@@ -496,6 +583,10 @@ h1 {
     max-width: 42rem;
 }
 
+.projects .part {
+    margin-top: 0.75rem;
+}
+
 .meta {
     display: flex;
     flex-wrap: wrap;
@@ -505,8 +596,20 @@ h1 {
 
 .split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+}
+
+.panel {
+    position: relative;
+    padding: 2.5rem 2rem 2rem;
+    border-radius: 1rem;
+    background: var(--panel);
+}
+
+.skills {
+    display: grid;
+    gap: 1.25rem;
 }
 
 .skills dt,
@@ -516,20 +619,113 @@ h1 {
     font-weight: 500;
 }
 
-.skills dd,
-.education p {
+.skills dd {
+    display: inline;
     color: var(--muted);
 }
 
-.skills dd:not(:last-child),
+.skills dd:not(:last-child)::after {
+    content: ",";
+}
+
+.education p,
+.education li {
+    color: var(--muted);
+}
+
+.education ul {
+    margin-top: 0.5rem;
+    padding-left: 1.1rem;
+}
+
+.education {
+    display: flex;
+    flex-direction: column;
+}
+
+.grove {
+    display: block;
+    width: calc(100% + 4rem);
+    margin: auto -2rem -2rem;
+    padding-top: 1.5rem;
+    border-radius: 0 0 1rem 1rem;
+}
+
 .education p:has(+ h3) {
     margin-bottom: 1.25rem;
 }
 
-#listening h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+/* Closing scene: the sky comes back and the page ends on snow */
+#listening {
+    overflow: hidden;
+    margin-top: 3rem;
+    padding-bottom: 0;
+    background: linear-gradient(transparent, var(--sky-low) 75%);
 }
+
+#listening h2 {
+    margin-bottom: 4.5rem;
+}
+
+.player {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Spotify only offers its own two colors, so two layers recolor the grey embed:
+   ::before lightens it by day (black is a no-op at night), ::after sets the hue */
+.player::before,
+.player::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: 0.75rem;
+    pointer-events: none;
+}
+
+.player::before {
+    background: light-dark(#262626, #000);
+    mix-blend-mode: screen;
+}
+
+.player::after {
+    background: light-dark(#3f86b5, #64779f);
+    mix-blend-mode: color;
+}
+
+.sleeper {
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    bottom: calc(100% - 0.35rem);
+    width: 13rem;
+    overflow: visible;
+}
+
+.curl {
+    fill: none;
+    stroke: #29334d;
+    stroke-width: 13;
+    stroke-linecap: round;
+}
+
+.zzz {
+    fill: var(--ink);
+    font: 700 20px var(--display);
+}
+
+.hills {
+    display: block;
+    width: 100%;
+    height: 16rem;
+    margin-block: -1rem -1px;
+    /* On wide screens "slice" crops the treetops, so let them show; the section clips the sides */
+    overflow: visible;
+}
+
+.ground { fill: var(--ground); }
+.tracks { fill: #8fa6c8; }
 
 iframe {
     display: block;
@@ -541,8 +737,14 @@ iframe {
 }
 
 .site-footer {
-    padding-block: 2.5rem;
-    color: var(--muted);
+    position: relative;
+    padding-block: 0.5rem 2rem;
+    background: var(--ground);
+    color: #3d4d6b;
+}
+
+.site-footer a {
+    color: #17233c;
 }
 
 .site-footer .container {
@@ -637,11 +839,6 @@ iframe {
         padding-block: 1.5rem 1rem;
     }
 
-    .avatar {
-        width: 5rem;
-        margin-bottom: 1rem;
-    }
-
     .scene {
         margin-bottom: 2rem;
     }
@@ -658,6 +855,45 @@ iframe {
 
     .win {
         gap: 1.25rem;
+    }
+
+    .win-media {
+        gap: 0.75rem;
+    }
+
+    .peek {
+        right: 5%;
+        width: 5rem;
+    }
+
+    .cert::before {
+        height: 1.4rem;
+        top: -0.5rem;
+    }
+
+    .projects {
+        padding-inline: 0.6rem;
+    }
+
+    .projects > li {
+        padding: 1.25rem;
+    }
+
+    .panel {
+        padding: 2.25rem 1.25rem 1.25rem;
+    }
+
+    .grove {
+        width: calc(100% + 2.5rem);
+        margin: auto -1.25rem -1.25rem;
+    }
+
+    .sleeper {
+        width: 10rem;
+    }
+
+    .hills {
+        height: 11rem;
     }
 
     .section {
