@@ -1,5 +1,4 @@
 .env
 
 .claude/
-.impeccable/
-node_modules/
+.vscode/

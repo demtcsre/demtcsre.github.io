@@ -1,311 +1,665 @@
-:root {
-  color-scheme: light dark;
-
-  --bg:      light-dark(#FFFFFF, #0B0F14);
-  --surface: light-dark(#F4F6F9, #121820);
-  --text:    light-dark(#0B0F14, #E6EAF0);
-  --muted:   light-dark(#5A6672, #8A94A3);
-  --accent:  light-dark(#1D4ED8, #60A5FA);
-  --line:    light-dark(#E3E8EF, #1E2733);
-
-  --display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --body:    'Public Sans', ui-sans-serif, system-ui, sans-serif;
-  --mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-
-  --col: 680px;
-  --step: clamp(3.5rem, 9vw, 5.5rem);
-  --ease: cubic-bezier(.16, 1, .3, 1);
-
-  accent-color: var(--accent);
-  caret-color: var(--accent);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-* { box-sizing: border-box; }
+/* One token set, both themes, via light-dark(). script.js flips root.style.colorScheme. */
+:root {
+    color-scheme: dark;
+    --ink:       light-dark(#17233c, #eef3fb);
+    --muted:     light-dark(#4b5c79, #adbbd3);
+    --paper:     light-dark(#f4f8fd, #131d35);
+    --surface:   light-dark(#ffffff, #1c2947);
+    --line:      light-dark(#cbd9ea, #33456b);
+    --accent:    light-dark(#805300, #ffc552);
+    --sky-top:   light-dark(#b4d5f0, #131d35);
+    --sky-low:   light-dark(#e6f2fb, #4a6796);
+    --snow:      light-dark(#ffffff, #d5e2f5);
+    --flake:     light-dark(#ffffff, #eef4fd);
+    --moon:      light-dark(#fff3cf, #e9eefa);
+    --pine:      light-dark(#6f9bb0, #22355a);
+    --wall:      light-dark(#a9745a, #2b3557);
+    --roof:      light-dark(#7d4f43, #1d2644);
+    --door:      light-dark(#5f3c36, #151d38);
+    --lamp:      light-dark(#ffe3a0, #ffc552);
+    --glow: #ffc552;
+    --fur: #0c111d;
+    --radius: 0.75rem;
+    --display: "Gabarito", "Trebuchet MS", sans-serif;
+    --body: "Figtree", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
 
 html {
-  -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--line) var(--bg);
-  scrollbar-width: thin;
+    scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
 }
 
 body {
-  margin: 0;
-  padding: clamp(3.5rem, 10vw, 6rem) clamp(1.25rem, 5vw, 2rem) clamp(4rem, 10vw, 7rem);
-  /* One wash of the accent behind the name, fixed so it never scrolls into the body copy.
-     Kept as two declarations on purpose: if a browser lacks color-mix() the gradient drops
-     on its own instead of taking the page's background colour down with it. */
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(50rem 32rem at 10% -10%,
-      color-mix(in oklab, var(--accent) 13%, transparent), transparent 68%);
-  background-attachment: fixed;
-  color: var(--text);
-  font: 400 1.0625rem/1.7 var(--body);
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  position: relative;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
 }
 
-/* Browser surfaces ship as defaults belonging to no design system. Theme them. */
-::selection { background: var(--accent); color: var(--bg); }
-::-webkit-scrollbar { width: 11px; height: 11px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--line); border: 3px solid var(--bg); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+h1, h2, h3 {
+    font-family: var(--display);
+    line-height: 1.15;
+    text-wrap: balance;
+}
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    margin-bottom: 2rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
 }
 
 a {
-  color: inherit;
-  text-decoration-color: var(--line);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition: color .18s var(--ease), text-decoration-color .18s var(--ease);
-}
-a:hover { color: var(--accent); text-decoration-color: currentColor; }
-
-main, footer { max-width: var(--col); margin-inline: auto; }
-
-/* --- theme toggle --- */
-.theme {
-  position: absolute;
-  inset-block-start: clamp(1.25rem, 4vw, 2rem);
-  inset-inline-end: clamp(1.25rem, 5vw, 2rem);
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color .18s var(--ease), border-color .18s var(--ease);
-}
-.theme:hover { color: var(--text); border-color: var(--muted); }
-.theme svg { grid-area: 1 / 1; width: 1rem; height: 1rem; }
-/* light-dark() returns a COLOR, so it drives `stroke`, never `opacity` - an
-   `opacity: light-dark(0,1)` declaration is invalid and silently drops, which left both
-   icons painted on top of each other in both themes. */
-.theme .sun  { stroke: light-dark(transparent, currentColor); }
-.theme .moon { stroke: light-dark(currentColor, transparent); }
-
-/* --- hero --- */
-.name {
-  font-family: var(--display);
-  /* Floor is set by "Rizki&nbsp;Daffaa" - the nbsp cannot break, so the smallest step has
-     to fit a 320px screen whole. */
-  font-size: clamp(2.5rem, 12.5vw, 6.75rem);
-  font-variation-settings: 'wdth' 115, 'wght' 780;
-  line-height: 0.92;
-  letter-spacing: -0.042em;
-  text-wrap: balance;
-  margin: 0 0 1.75rem;
-}
-/* Same accent rule the og.png card carries, so the link preview and the page rhyme. */
-.name::after {
-  content: '';
-  display: block;
-  width: 4.5rem;
-  height: 3px;
-  margin-block-start: clamp(1.5rem, 3.5vw, 2rem);
-  border-radius: 2px;
-  background: var(--accent);
+    color: var(--accent);
+    text-underline-offset: 0.2em;
 }
 
-.intro { margin: 0 0 1.25rem; font-size: 1.1875rem; }
-.intro:last-of-type { color: var(--muted); margin-block-end: 2.25rem; }
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1rem;
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
-/* Brand marks are solid, sized in em so they track the label they sit beside. */
-.sprite { position: absolute; width: 0; height: 0; }
-.links a { display: inline-flex; align-items: center; gap: 0.5em; }
-.ico { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; }
-
-/* --- sections --- */
-main { counter-reset: sec; }
-main section { counter-increment: sec; margin-block-start: var(--step); }
-
-h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin: 0 0 1.75rem;
-  padding-block-end: 0.875rem;
-  border-block-end: 1px solid var(--line);
-  color: var(--muted);
-  font: 600 0.75rem/1 var(--body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-/* Numbered by CSS counter, so reordering sections never desyncs the labels. */
-h2::before {
-  content: counter(sec, decimal-leading-zero);
-  color: var(--accent);
-  font: 500 0.8125rem/1 var(--mono);
-  letter-spacing: 0;
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
 
-/* --- CTF: results on a character grid, the way results actually arrive --- */
-.record {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-.record dt, .record dd {
-  padding-block: 0.8125rem;
-  border-block-start: 1px solid var(--line);
-}
-/* No horizontal bleed: every rule on the page - h2, the record, .earlier, footer - has to
-   start and end on the same measure, so the tinted row lines up with all of them. */
-.record dt {
-  padding-inline: 0 1.75rem;
-  color: var(--accent);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.record dd { margin: 0; }
-.record dd small { display: block; color: var(--muted); font-size: 1em; }
-.record dt:first-of-type, .record dd:first-of-type {
-  padding-block-start: 0;
-  border-block-start: 0;
+.container {
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
 }
 
-/* The one result that outranks the others gets the tint; everything else stays a hairline. */
-.record .win { background: color-mix(in oklab, var(--accent) 10%, transparent); }
-.record dt.win { font-weight: 600; border-radius: 5px 0 0 5px; }
-.record dd.win { border-radius: 0 5px 5px 0; }
-
-/* --- projects: one <article> each; adding the next one changes nothing else --- */
-.project { margin-block-end: 2.5rem; }
-.project:last-of-type { margin-block-end: 0; }
-.project h3 {
-  margin: 0 0 0.5rem;
-  font: 600 1.0625rem/1.4 var(--body);
-  letter-spacing: -0.005em;
-}
-.project h3 a { text-decoration-color: var(--muted); }
-.project h3 a::after {
-  content: '\2197';
-  display: inline-block;
-  margin-inline-start: 0.35em;
-  color: var(--muted);
-  font-size: 0.85em;
-  transition: color .18s var(--ease), transform .18s var(--ease);
-}
-.project h3 a:hover::after { color: var(--accent); transform: translate(1px, -1px); }
-.project p { margin: 0; color: var(--muted); }
-.project code {
-  font: 400 0.875em/1 var(--mono);
-  color: var(--text);
-  word-break: break-word;
+.skip {
+    position: fixed;
+    top: -4rem;
+    left: 1rem;
+    z-index: 30;
+    padding: 0.5rem 1rem;
+    background: var(--surface);
 }
 
-.teaching { margin: 0; }
-.teaching span { display: block; color: var(--muted); }
-
-.earlier {
-  margin-block-start: var(--step);
-  padding-block-start: 1.5rem;
-  border-block-start: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.75;
+.skip:focus {
+    top: 0.75rem;
 }
 
-/* --- listening: a footnote, sized like one --- */
-.listening p {
-  margin: 0 0 0.875rem;
-  color: var(--muted);
-  font: 600 0.75rem/1 var(--body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* Header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--sky-top);
 }
-.listening iframe {
-  display: block;
-  width: 100%;
-  height: 152px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--surface);
-  color-scheme: normal; /* the embed ships its own UI; don't let ours fight it */
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4rem;
 }
-#next-track {
-    margin-top: 12px;
-    padding: 8px 16px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background: transparent;
+
+.brand {
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.nav-wrap,
+.nav-panel {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.nav-panel a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.nav-panel a:hover {
+    text-decoration: underline;
+}
+
+.theme,
+.nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ink);
     cursor: pointer;
 }
 
-#next-track:hover {
-    background: #f2f2f2;
+.theme:hover,
+.nav-toggle:hover {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
-footer {
-  margin-block-start: var(--step);
-  padding-block-start: 1.5rem;
-  border-block-start: 1px solid var(--line);
-}
-.colophon {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
+.nav-toggle,
+.theme .icon {
+    display: none;
 }
 
-@media (max-width: 560px) {
-  .record { grid-template-columns: 1fr; }
-  .record dt {
-    padding-block: 1rem 0;
-    padding-inline-end: 0;
-    border-block-start: 1px solid var(--line);
-    border-radius: 5px 5px 0 0;
-  }
-  .record dd {
-    padding-block: 0.125rem 0.75rem;
-    border-block-start: 0;
-    border-radius: 0 0 5px 5px;
-  }
-  .record dt:first-of-type { padding-block-start: 0; border-block-start: 0; }
+.theme[data-scheme="light"] .sun,
+.theme[data-scheme="dark"] .moon {
+    display: block;
 }
 
-/* --- wide screens: one column, top to bottom. A centred column on a 1920px display will
-   always leave real margins - that is what keeps a line readable - so widen the measure and
-   the type rather than splitting the page into rails that sit empty once you scroll. --- */
-@media (min-width: 1180px) {
-  :root { --col: 48rem; }
-  body { font-size: 1.125rem; }
-  .name { font-size: 6rem; }
+/* Hero */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(var(--sky-top), var(--sky-low));
 }
 
-/* One authored moment: the column settles in once, on load. Visible without it. */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: end;
+    gap: 2rem;
+    min-height: min(44rem, calc(100svh - 4rem));
+}
+
+.hero-text {
+    align-self: center;
+    position: relative;
+    z-index: 2;
+    padding-block: 2rem 9rem;
+}
+
+.avatar {
+    width: 6.5rem;
+    border-radius: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: clamp(2.7rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.intro {
+    max-width: 34rem;
+    margin-block: 1.25rem 1.75rem;
+    font-size: 1.15rem;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+}
+
+.links a {
+    display: block;
+    padding: 0.6rem 1.15rem;
+    border-radius: 2rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.links .primary {
+    background: var(--glow);
+    color: #17233c;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+/* Rooftop scene */
+.scene {
+    position: relative;
+    z-index: 1;
+    /* Lifts the window clear of the drift; the drawing runs on below its viewBox */
+    margin-bottom: 3.5rem;
+}
+
+.house {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.snow-fill   { fill: var(--snow); }
+.moon-disc   { fill: var(--moon); }
+.moon-glow   { fill: var(--moon); opacity: 0.18; }
+.pine        { fill: var(--pine); }
+.brick, .wall { fill: var(--wall); }
+.roof        { fill: var(--roof); }
+.door        { fill: var(--door); }
+.knob        { fill: var(--glow); }
+.window      { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--glow) 55%, transparent)); }
+.window-light { fill: var(--lamp); }
+.rack        { fill: #1a2340; }
+.unit        { fill: #33406b; }
+.slots       { stroke: #7f8fbd; stroke-width: 3; stroke-dasharray: 4 4; }
+.leds        { fill: #ffe9b8; }
+.rack-line   { fill: none; stroke: #7a4d10; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.frame       { fill: none; stroke: var(--door); stroke-width: 8; stroke-linejoin: round; }
+
+.cat {
+    position: absolute;
+    left: 20%;
+    bottom: 53.8%;
+    width: 27.5%;
+    border: 0;
+    border-radius: 45%;
+    background: none;
+    cursor: pointer;
+}
+
+.cat svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.fur, .pupils { fill: var(--fur); }
+.tail     { fill: none; stroke: var(--fur); stroke-width: 17; stroke-linecap: round; transform-origin: 136px 212px; }
+.legs     { stroke: #29334d; stroke-width: 3; stroke-linecap: round; }
+.ear-in   { fill: #3a3350; }
+.ear-l    { transform-origin: 74px 55px; }
+.ear-r    { transform-origin: 126px 55px; }
+.cap      { fill: #fff; }
+.iris     { fill: var(--glow); }
+.eyes     { transform-origin: 100px 72px; }
+.pupils   { transition: transform 120ms ease-out; }
+.nose     { fill: #d98f96; }
+.whiskers { fill: none; stroke: #8794b3; stroke-width: 2; stroke-linecap: round; }
+.scarf    { fill: #d9553f; }
+
+.bubble {
+    position: absolute;
+    left: 47%;
+    bottom: 80%;
+    padding: 0.5rem 1rem;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.2rem;
+    background: var(--surface);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.bubble:empty {
+    visibility: hidden;
+}
+
+.drift {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    z-index: 1;
+    width: 100%;
+    height: 7rem;
+    pointer-events: none;
+}
+
+.drift-front {
+    fill: var(--paper);
+}
+
+.snow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    container-type: size;
+}
+
+.snowflake {
+    position: absolute;
+    top: -24px;
+    left: var(--left);
+    font-size: var(--size);
+    line-height: 1;
+    color: var(--flake);
+    opacity: var(--opacity);
+    animation: fall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes fall {
+    50% { transform: translate(var(--drift), 52cqh) rotate(90deg); }
+    to  { transform: translate(calc(var(--drift) * 0.6), calc(100cqh + 30px)) rotate(180deg); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  main > *, footer { animation: settle .8s var(--ease) backwards; }
-  main > *:nth-child(2) { animation-delay: .07s; }
-  main > *:nth-child(3) { animation-delay: .12s; }
-  main > *:nth-child(4) { animation-delay: .16s; }
-  main > *:nth-child(5) { animation-delay: .19s; }
-  main > *:nth-child(n+6) { animation-delay: .22s; }
-  footer { animation-delay: .24s; }
+    html { scroll-behavior: smooth; }
+    .tail { animation: sway 3.6s ease-in-out infinite alternate; }
+    .eyes { animation: blink 5.5s infinite; }
+    .leds circle { animation: led 1.7s steps(1) infinite; }
+    .leds circle:nth-child(3n) { animation-duration: 2.3s; }
+    .leds circle:nth-child(even) { animation-delay: -0.8s; }
+    .petted .ear-l { animation: twitch 180ms 4 alternate; }
+    .petted .ear-r { animation: twitch 180ms 90ms 4 alternate-reverse; }
 }
-@keyframes settle {
-  from { opacity: 0; transform: translateY(14px); }
+
+@keyframes sway   { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+@keyframes blink  { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.06); } }
+@keyframes led    { 50% { opacity: 0.2; } }
+@keyframes twitch { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+/* Sections */
+.section {
+    padding-block: 4.5rem 2rem;
+}
+
+.when {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.where,
+.lede,
+.meta span {
+    color: var(--muted);
+}
+
+.cert {
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.cert img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.win {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.win .cert img {
+    aspect-ratio: 4 / 3;
+}
+
+.win h3 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    margin-block: 0.25rem 1rem;
+}
+
+.finals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.finals .cert {
+    margin-bottom: 1rem;
+}
+
+.finals .cert img {
+    aspect-ratio: 3 / 2;
+}
+
+.finals .where {
+    margin-bottom: 0.5rem;
+}
+
+.timeline {
+    list-style: none;
+    max-width: 50rem;
+}
+
+.timeline > li {
+    position: relative;
+    padding: 0 0 2.75rem 3.75rem;
+}
+
+/* Paw prints alternate sides, like tracks */
+.paw {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.75rem;
+    fill: var(--accent);
+    transform: rotate(-14deg);
+}
+
+.timeline > li:nth-child(even) .paw {
+    left: 0.9rem;
+    transform: rotate(14deg);
+}
+
+.timeline ul {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+}
+
+.timeline ul li + li {
+    margin-top: 0.35rem;
+}
+
+.lede {
+    max-width: 44rem;
+    margin: -1rem 0 1.5rem;
+}
+
+.projects {
+    list-style: none;
+}
+
+.projects > li {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    gap: 0.5rem 2rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line);
+}
+
+.projects h3 {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.projects p {
+    max-width: 42rem;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75rem;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.skills dt,
+.education h3 {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.skills dd,
+.education p {
+    color: var(--muted);
+}
+
+.skills dd:not(:last-child),
+.education p:has(+ h3) {
+    margin-bottom: 1.25rem;
+}
+
+#listening h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0.75rem;
+    /* Stops the browser painting a white canvas behind the dark embed */
+    color-scheme: normal;
+}
+
+.site-footer {
+    padding-block: 2.5rem;
+    color: var(--muted);
+}
+
+.site-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+}
+
+/* Lightbox */
+.no-scroll {
+    overflow: hidden;
+}
+
+#lightbox {
+    margin: auto;
+    border: 0;
+    background: none;
+    max-width: 94vw;
+    max-height: 94vh;
+    cursor: zoom-out;
+}
+
+#lightbox::backdrop {
+    background: rgb(8 12 24 / 0.88);
+}
+
+#lightbox img {
+    max-width: 94vw;
+    max-height: 94vh;
+    border-radius: var(--radius);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: #0c111d;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (max-width: 47.5rem) {
+    .nav-wrap {
+        gap: 0.25rem;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        order: 1;
+    }
+
+    .nav-panel {
+        display: none;
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 1.5rem 1.25rem;
+        background: var(--sky-top);
+    }
+
+    .nav-toggle[aria-expanded="true"] + .nav-panel {
+        display: flex;
+    }
+
+    .nav-panel a {
+        padding-block: 0.75rem;
+    }
+
+    .hero-grid,
+    .win,
+    .finals,
+    .split,
+    .projects > li {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-grid {
+        gap: 0;
+    }
+
+    .hero-text {
+        padding-block: 1.5rem 1rem;
+    }
+
+    .avatar {
+        width: 5rem;
+        margin-bottom: 1rem;
+    }
+
+    .scene {
+        margin-bottom: 2rem;
+    }
+
+    .bubble {
+        left: 40%;
+        bottom: 90%;
+        font-size: 0.875rem;
+    }
+
+    .drift {
+        height: 4rem;
+    }
+
+    .win {
+        gap: 1.25rem;
+    }
+
+    .section {
+        padding-top: 3.25rem;
+    }
+
+    .timeline > li {
+        padding-left: 3rem;
+    }
+
+    .timeline > li:nth-child(even) .paw {
+        left: 0.4rem;
+    }
 }

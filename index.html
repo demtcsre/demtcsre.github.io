@@ -1,136 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Ahmad Rizki Daffaa</title>
-<meta name="description" content="I'm a Computer Science student at Universitas Indonesia.">
-
-<link rel="canonical" href="https://demtcsre.github.io/">
-<meta property="type" content="profile">
-<meta property="url" content="https://demtcsre.github.io/">
-<meta property="title" content="Ahmad Rizki Daffaa">
-<meta property="description" content="I'm a Computer Science student at Universitas Indonesia.">
-
-<script>
-  var t = localStorage.getItem('theme');
-  if (t) document.documentElement.style.colorScheme = t;
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400..600&family=Public+Sans:wght@400..600&display=swap">
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ahmad Rizki Daffaa (demtcsre)</title>
+    <meta name="description" content="Computer Science student at Universitas Indonesia. CTF player and challenge author working on binary exploitation, reverse engineering, backend and DevOps.">
+    <link rel="canonical" href="https://demtcsre.dev/">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://demtcsre.dev/">
+    <meta property="og:title" content="Ahmad Rizki Daffaa (demtcsre)">
+    <meta property="og:description" content="Computer Science student at Universitas Indonesia. CTF player and challenge author working on binary exploitation, reverse engineering, backend and DevOps.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        try { var t = localStorage.getItem('theme');
+            if (t) document.documentElement.style.colorScheme = t; } catch (e) {}
+    </script>
+    <script src="script.js" defer></script>
 </head>
-
 <body>
-  <button class="theme" type="button" aria-label="Switch between light and dark">
-    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.2"/>
-      <path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
-    </svg>
-    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9Z"/>
-    </svg>
-  </button>
+    <a class="skip" href="#main">Skip to content</a>
 
-  <main>
-    <header>
-      <h1 class="name">Ahmad Rizki&nbsp;Daffaa</h1>
-
-      <ul class="links">
-        <li><a href="mailto:ahmadrizkidaffaa@gmail.com">ahmadrizkidaffaa@gmail.com</a></li>
-        <li>
-          <a href="https://github.com/demtcsre" rel="me">
-            <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/ahmad-rizki-daffaa-50631733b/" rel="me">
-            <svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-        </li>
-      </ul>
-
-      <p class="intro">
-        I study Computer Science at Universitas Indonesia. I play attack &amp; defense CTF and
-        write challenges for COMPFEST &mdash; network and system security is the part I actually
-        care about.
-      </p>
-
-      <p class="intro">
-        Right now that mostly means rebuilding an exploit farm to hit N services at once, and
-        teaching Python to first-years as a teaching assistant.
-      </p>
+    <header class="site-header">
+        <div class="container">
+            <a href="#top" class="brand">demtcsre</a>
+            <div class="nav-wrap">
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
+                    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <nav class="nav-panel" id="nav-panel" aria-label="Main">
+                    <a href="#achievements">Achievements</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#skills">Skills</a>
+                </nav>
+                <button class="theme" type="button" data-scheme="dark" aria-label="Switch between night and day">
+                    <svg class="icon sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5"/>
+                        <path d="M12 1.5v2.5M12 20v2.5M3.9 3.9l1.8 1.8M18.3 18.3l1.8 1.8M1.5 12h2.5M20 12h2.5M3.9 20.1l1.8-1.8M18.3 5.7l1.8-1.8"/>
+                    </svg>
+                    <svg class="icon moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <section>
-      <h2>CTF</h2>
-      <dl class="record">
-        <dt>Setter &middot; Frontend</dt>
-        <dd>COMPFEST 18 CTF <small>challenges and the platform frontend &mdash; categories TBD</small></dd>
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="snow" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <img class="avatar" src="img/ardaf.webp" width="640" height="640" alt="Portrait of Ahmad Rizki Daffaa">
+                    <h1>Ahmad Rizki Daffaa</h1>
+                    <p class="intro">I'm a second-year Computer Science student at Universitas Indonesia. I play and write CTFs, mostly pwn and reverse engineering, and I like backend and DevOps work.</p>
+                    <ul class="links">
+                        <li><a class="primary" href="mailto:ar.daffa5601@gmail.com">Email me</a></li>
+                        <li><a href="https://github.com/demtcsre" rel="me">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/ahmad-rizki-daffaa-50631733b/" rel="me">LinkedIn</a></li>
+                    </ul>
+                </div>
 
-        <dt class="win">1st place</dt>
-        <dd class="win">POLRI CTF 2026 <small>E-Sport Kapolri Cup &times; SiberLab.id</small></dd>
+                <div class="scene">
+                    <svg class="house" viewBox="0 0 600 560" aria-hidden="true">
+                        <circle class="moon-glow" cx="202" cy="130" r="128"/>
+                        <circle class="moon-disc" cx="202" cy="130" r="104"/>
+                        <g class="pine">
+                            <path d="M42 270 92 370H70l38 80H64v210H20V450h-44l38-80H-8Z"/>
+                            <path d="M566 240l52 104h-22l40 86h-48v230h-44V430h-48l40-86h-22Z"/>
+                        </g>
+                        <path class="brick" d="M436 190h48v90h-48z"/>
+                        <path class="snow-fill" d="M428 194c-4-16 12-18 18-20 10-8 24-6 30 0 10 0 20 6 16 20Z"/>
+                        <path class="wall" d="M84 340h464v320H84z"/>
+                        <path class="roof" d="M116 252h400l70 106H46Z"/>
+                        <path class="snow-fill" d="M104 262c0-14 14-18 28-17 60-6 110 3 160-1 70-5 140-3 206 1 16-1 30 4 31 17l18 27c4 12-10 17-20 9-12 20-32 20-44 4-16 24-46 20-58-2-22 14-46 12-60-4-16 28-50 26-66 2-24 16-50 12-64-6-18 24-46 22-60 0-20 14-34 10-46-2-12 14-34 18-44 4Z"/>
+                        <path class="snow-fill" d="M40 366c-6-12 4-20 16-18 90-6 150 4 250-1 90-4 180-3 268 1 14-2 24 8 18 18-8 10-22 8-30 2-14 12-34 10-44 0-60 6-120-2-190 2-90 4-170-3-236 0-14 8-40 8-52-4Z"/>
 
-        <dt>Finalist</dt>
-        <dd>Wreck-IT 7.0 <small>Politeknik Siber dan Sandi Negara</small></dd>
+                        <g class="window">
+                            <rect class="window-light" x="296" y="388" width="196" height="104" rx="6"/>
+                            <g class="rack">
+                                <rect x="318" y="400" width="92" height="92" rx="4"/>
+                                <g class="unit"><rect x="325" y="407" width="78" height="20" rx="3"/><rect x="325" y="432" width="78" height="20" rx="3"/><rect x="325" y="457" width="78" height="20" rx="3"/></g>
+                                <path class="slots" d="M364 417h31M364 442h31M364 467h31"/>
+                                <g class="leds"><circle cx="334" cy="417" r="3"/><circle cx="344" cy="417" r="3"/><circle cx="334" cy="442" r="3"/><circle cx="344" cy="442" r="3"/><circle cx="334" cy="467" r="3"/><circle cx="344" cy="467" r="3"/></g>
+                            </g>
+                            <path class="rack-line" d="M426 492v-20h26v20M452 476h5q6 0 6 5t-6 5h-5M434 464q-4-5 0-10t0-10M444 464q-4-5 0-10t0-10"/>
+                            <path class="frame" d="M296 388h196v104H296zM418 388v104"/>
+                        </g>
+                        <path class="snow-fill" d="M284 498c0-10 12-12 24-10 60-4 120-2 172 0 14-2 26 2 26 10s-10 9-20 8H304c-10 1-20 0-20-8Z"/>
+                        <path class="door" d="M150 660V424q0-34 34-34t34 34v236Z"/>
+                        <circle class="knob" cx="206" cy="484" r="4"/>
+                    </svg>
 
-        <dt>Finalist</dt>
-        <dd>FindIT! 2026 <small>KMTETI UGM</small></dd>
+                    <button class="cat" type="button" aria-label="Pet the cat">
+                        <svg viewBox="0 0 200 230" aria-hidden="true">
+                            <path class="tail" d="M136 212c44 6 58-26 42-54-8-15 2-26 10-24"/>
+                            <path class="fur" d="M100 95c-38 5-52 65-50 110 0 17 12 21 50 21s50-4 50-21c2-45-12-105-50-110Z"/>
+                            <path class="legs" d="M86 224v-34M114 224v-34"/>
+                            <g class="ear ear-l"><path class="fur" d="M53 68 52 18q2-7 9-3l34 26Z"/><path class="ear-in" d="M61 48V27l17 14Z"/></g>
+                            <g class="ear ear-r"><path class="fur" d="m147 68 1-50q-2-7-9-3l-34 26Z"/><path class="ear-in" d="M139 48V27l-17 14Z"/></g>
+                            <ellipse class="fur" cx="100" cy="72" rx="51" ry="41"/>
+                            <path class="cap" d="M76 37c4-10 14-7 18-11 8-5 16 0 18 3 8-1 14 3 13 9-8 8-14 2-20 5-8 6-14 0-18 0-5 2-11-1-11-6Z"/>
+                            <g class="eyes">
+                                <ellipse class="iris" cx="79" cy="72" rx="13" ry="14"/><ellipse class="iris" cx="121" cy="72" rx="13" ry="14"/>
+                                <g class="pupils"><ellipse cx="79" cy="72" rx="5" ry="10"/><ellipse cx="121" cy="72" rx="5" ry="10"/></g>
+                            </g>
+                            <path class="nose" d="M95 88h10l-5 6Z"/>
+                            <path class="whiskers" d="M100 94v3q-5 6-10 2M100 97q5 6 10 2M66 90l-28-5M66 96l-26 5M134 90l28-5M134 96l26 5"/>
+                            <path class="scarf" d="M62 106q38 18 76 0 8 8 3 17-41 19-82 0-5-9 3-17Z"/>
+                            <path class="scarf" d="m118 124 14-4 10 40-17 5Z"/>
+                        </svg>
+                    </button>
+                    <p class="bubble" role="status"></p>
+                </div>
+            </div>
+            <svg class="drift" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+                <path class="snow-fill" d="M0 62C160 10 330 24 520 58s380 24 560-8 270-30 360 2v88H0Z"/>
+                <path class="drift-front" d="M0 96c200-40 380-14 600 4s420-34 840-16v56H0Z"/>
+            </svg>
+        </section>
 
-        <dt>Member</dt>
-        <dd>NetSOS SIG <small>RISTEK Fasilkom UI</small></dd>
-      </dl>
-    </section>
+        <section class="section container" id="achievements">
+            <h2>Achievements</h2>
+            <article class="win">
+                <a class="cert" href="img/polri-ctf-2026.webp">
+                    <img src="img/polri-ctf-2026.webp" width="1280" height="1170" alt="Ahmad and a teammate on stage holding the first place board for the POLRI CTF 2026" loading="lazy">
+                </a>
+                <div>
+                    <p class="when">Aug 2026</p>
+                    <h3>1st place, POLRI CTF 2026</h3>
+                    <p>First of 10 finalists, in a team of two. I covered cryptography and reverse engineering in the qualifier, then cryptography attack and patching in the Attack/Defense final.</p>
+                </div>
+            </article>
+            <div class="finals">
+                <article>
+                    <a class="cert" href="img/wreckit-7-2026.webp">
+                        <img src="img/wreckit-7-2026.webp" width="1600" height="1131" alt="Finalist certificate, Wreck-IT 7.0 CTF" loading="lazy">
+                    </a>
+                    <p class="when">Aug 2026</p>
+                    <h3>Finalist, Wreck-IT 7.0 CTF</h3>
+                    <p class="where">Politeknik Siber dan Sandi Negara</p>
+                    <p>Ranked 5th in the qualifier. I wrote a custom flag farmer and worked on attacks in the final.</p>
+                </article>
+                <article>
+                    <a class="cert" href="img/findit-2026.webp">
+                        <img src="img/findit-2026.webp" width="1600" height="1067" alt="Finalist certificate, FindIT! 2026 CTF" loading="lazy">
+                    </a>
+                    <p class="when">May 2026</p>
+                    <h3>Finalist, FindIT! 2026 CTF</h3>
+                    <p class="where">Universitas Gadjah Mada</p>
+                    <p>Ranked 6th in the qualifier with 18 solves. I solved 2 reverse engineering and 2 misc challenges, plus 2 OSINT with a teammate.</p>
+                </article>
+            </div>
+        </section>
 
-    <section>
-      <h2>Projects</h2>
+        <section class="section container" id="experience">
+            <h2>Experience</h2>
+            <!-- data-start="YYYY-MM", optional data-end="YYYY-MM". script.js replaces the text
+                 with the label plus duration; the text here is the no-JS fallback. -->
+            <ol class="timeline">
+                <li>
+                    <svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><use href="#paw"/></svg>
+                    <p class="when" data-start="2026-08">Aug 2026 – Present</p>
+                    <h3>Undergraduate Teaching Assistant, Programming Foundation 1</h3>
+                    <p class="where">Fasilkom, Universitas Indonesia</p>
+                    <ul>
+                        <li>Teach 11 students: supervise all labs and some quizzes, and grade all labs and several quizzes.</li>
+                        <li>Wrote 1 of the course's 11 lab assignments and mentored 4 final-project groups.</li>
+                    </ul>
+                </li>
+                <li>
+                    <svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><use href="#paw"/></svg>
+                    <p class="when" data-start="2026-04" data-end="2026-09">Apr 2026 – Sep 2026</p>
+                    <h3>CTF Problem Setter, COMPFEST 18</h3>
+                    <p class="where">Universitas Indonesia</p>
+                    <ul>
+                        <li>Authored 2 qualifier challenges: a blind MIPS ROP pwn and an obfuscated JAR with dynamic per-team flags.</li>
+                        <li>Authored 6 challenges for the 1v1 final: 2 binary exploitation and 4 reverse engineering, including the tiebreaker.</li>
+                        <li>Added pages and updated branding on the competition website.</li>
+                    </ul>
+                </li>
+                <li>
+                    <svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><use href="#paw"/></svg>
+                    <p class="when" data-start="2026-03">Mar 2026 – Present</p>
+                    <h3>Pekan RISTEK 2026 CTF Lead and NetSOS SIG Member</h3>
+                    <p class="where">RISTEK Fasilkom UI</p>
+                    <ul>
+                        <li>Led a team of 11+ running a UI-internal CTF: a 3-day Jeopardy qualifier and a 4.5-hour Attack/Defense final, with 37 challenges and 63 registrants in 28 teams.</li>
+                        <li>Deployed the RSCTF platform on a single Google Cloud VM, scaling from e2-standard-8 for the qualifier to e2-standard-16 for the final.</li>
+                        <li>Authored 3 reverse engineering and 3 binary exploitation challenges, plus 1 pwn service for the final.</li>
+                        <li>Named Best Member of the NetSOS SIG for Q2 2026.</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
 
-      <article class="project">
-        <h3><a href="https://github.com/demtcsre/S4DFarm" rel="noopener">S4DFarm fork</a></h3>
-        <p>
-          A multi-target attack &amp; defense exploit farm. Upstream
-          (<code>C4T-BuT-S4D/S4DFarm</code>) runs an exploit against one service; I reworked
-          it to run exploits across N enemy services at once.
-        </p>
-      </article>
+        <section class="section container" id="projects">
+            <h2>Projects</h2>
+            <p class="lede">I built PilihYuk, pwninit.py and S4DFarm with AI coding assistance; I designed, reviewed and tested the work.</p>
+            <ul class="projects">
+                <li>
+                    <h3>PilihYuk</h3>
+                    <div>
+                        <p>Compares the nutrition and environmental impact of foods, on web and mobile. In a team of 5, I owned authentication and the shelf and comparison-table module, from REST API to pages, and set up APK builds with GitHub Actions.</p>
+                        <p class="meta"><span>Django, Flutter</span> <a href="https://github.com/PBP-Kelompok-B4/PilihYuk">Web repo</a> <a href="https://github.com/PBP-Kelompok-B4/PilihYuk-Mobile">Mobile repo</a></p>
+                    </div>
+                </li>
+                <li>
+                    <h3>S4DFarm</h3>
+                    <div>
+                        <p>An Attack/Defense flag farm, forked from <a href="https://github.com/C4T-BuT-S4D/S4DFarm">C4T-BuT-S4D</a>. I added per-service exploit targeting, per-target results and a flag submission module for the competition's scoring API. We used it in the POLRI CTF 2026 final.</p>
+                        <p class="meta"><span>Python, Docker</span> <a href="https://github.com/demtcsre/S4DFarm">S4DFarm repo</a></p>
+                    </div>
+                </li>
+                <li>
+                    <h3>pwninit.py</h3>
+                    <div>
+                        <p>Sets up binary exploitation challenges. I extended <a href="https://github.com/sasha-999/pwninit.py">sasha-999's version</a> with libc extraction from Docker images, Debian glibc support and optional checksum verification.</p>
+                        <p class="meta"><span>Python</span> <a href="https://github.com/demtcsre/pwninit.py">pwninit.py repo</a></p>
+                    </div>
+                </li>
+                <li>
+                    <h3>my-ctf-challenges</h3>
+                    <div>
+                        <p>Challenges I wrote for COMPFEST and Pekan RISTEK. Source, solvers and write-ups are being added.</p>
+                        <p class="meta"><span>Pwn, reverse engineering</span> <a href="https://github.com/demtcsre/my-ctf-challenges">Challenges repo</a></p>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
-      <!-- Next project: copy the <article class="project"> block above. Nothing else changes. -->
-    </section>
+        <section class="section container" id="skills">
+            <h2>Skills and education</h2>
+            <div class="split">
+                <dl class="skills">
+                    <dt>Security</dt>
+                    <dd>pwntools, GDB/pwndbg, Binary Ninja, Ghidra</dd>
+                    <dt>Infrastructure</dt>
+                    <dd>Docker, Google Cloud Platform, Git, GitHub Actions</dd>
+                    <dt>Programming</dt>
+                    <dd>Python, C, Java, JavaScript, HTML, CSS, SQLite, Django</dd>
+                    <dt>Languages</dt>
+                    <dd>Indonesian (native), English (professional, IELTS 7.5)</dd>
+                </dl>
+                <div class="education">
+                    <h3>Universitas Indonesia</h3>
+                    <p>Bachelor of Computer Science, 2025 – 2029 (expected)</p>
+                    <p>CGPA 3.90/4.00 through semester 2</p>
+                    <h3>SMA Ignatius Global School Palembang</h3>
+                    <p>2022 – 2025</p>
+                    <p>OSN-P Mathematics (6th, South Sumatra), ALSA English Competition (1st 2023, 3rd 2022), KIHAJAR STEM (national top 10)</p>
+                </div>
+            </div>
+        </section>
 
-    <section>
-      <h2>Teaching</h2>
-      <p class="teaching">
-        Undergraduate Teaching Assistant &mdash; Programming Foundation 1 (DDP1), Fasilkom UI.
-        <span>Python.</span>
-      </p>
-    </section>
+        <section class="section container" id="listening">
+            <h2>Currently listening to</h2>
+            <iframe title="Spotify playlist" src="https://open.spotify.com/embed/playlist/4uoqgCzMLziAjW7x1DDEcb" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </section>
+    </main>
 
-    <p class="earlier">
-      Before university: OSN-P Mathematics (6th, South Sumatra) &middot; ALSA English
-      Competition (1st 2023, 3rd 2022) &middot; KIHAJAR STEM Top 10 (National)
-    </p>
-
-    <section class="listening">
-      <p>Currently listening to:</p>
-      <iframe
-        data-testid="embed-iframe"
-        style="border-radius:12px"
-        src="https://open.spotify.com/embed/playlist/4uoqgCzMLziAjW7x1DDEcb?utm_source=generator&si=6f149e3cebab4323"
-        width="100%"
-        height="152"
-        frameBorder="0"
-        allowfullscreen=""
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
-    </section>
-
-    <footer>
-      <p class="colophon">Ahmad Rizki Daffaa / demtcsre &copy; 2026</p>
+    <footer class="site-footer">
+        <div class="container">
+            <p>Ahmad Rizki Daffaa / demtcsre &copy; 2026</p>
+            <a href="mailto:ar.daffa5601@gmail.com">ar.daffa5601@gmail.com</a>
+        </div>
     </footer>
-  </main>
+
+    <dialog id="lightbox" aria-label="Enlarged image">
+        <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+        <img alt="">
+    </dialog>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="5" cy="11" rx="2.3" ry="3"/><ellipse cx="9.4" cy="6" rx="2.3" ry="3.2"/><ellipse cx="14.6" cy="6" rx="2.3" ry="3.2"/><ellipse cx="19" cy="11" rx="2.3" ry="3"/><path d="M12 11.5c3 0 6 3.600 6 6.300 0 2.200-1.800 2.900-3.300 2.600-1.800-.4-3.600-.4-5.400 0C7.800 20.700 6 20 6 17.800c0-2.700 3-6.300 6-6.300Z"/></symbol>
+    </svg>
 </body>
 </html>
