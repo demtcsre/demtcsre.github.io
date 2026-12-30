@@ -492,7 +492,6 @@ h1 {
 
 .timeline {
     list-style: none;
-    max-width: 50rem;
 }
 
 .timeline > li {
@@ -525,7 +524,6 @@ h1 {
 }
 
 .lede {
-    max-width: 44rem;
     margin: -1rem 0 1.5rem;
 }
 
